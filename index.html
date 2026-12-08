@@ -118,10 +118,10 @@ table.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 <script>
 /* ================= 設定 ================= */
 const CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycby3QLm7OD5-xruxWy-pr_12xq8ZhENa4mzEWaO8kEF68vSkjDLa533AUTqb6XXJXrc1/exec',               // Google Apps Script 網址（設定後才會真的送出）
-  START_DATE: '2026-12-02',  // 第一天的日期
+  API_URL: 'https://script.google.com/macros/s/AKfycby3QLm7OD5-xruxWy-pr_12xq8ZhENa4mzEWaO8kEF68vSkjDLa533AUTqb6XXJXrc1/exec',
+  START_DATE: '2026-12-09',  // 第一天的日期
   SWITCH_HOUR: 8,            // 每天幾點換新內容（台灣時間）
-  LESSON: 'L7'
+  LESSON: 'L8'
 };
 const STUDENTS = ['詹凱','原莉花','柳美琪','珍妍','凌心','羅玥曦','李達欣','葉瑞安','安怡慈','煦晗運',
   '凌霄志','維欣','泰叡','李芷妍','達西','柯安仁','若詩','林語晴','內齊蒙','艾卓然',
@@ -129,30 +129,8 @@ const STUDENTS = ['詹凱','原莉花','柳美琪','珍妍','凌心','羅玥曦'
   '江芷欣','施薇妍','王若仙','李紫心','林雅思','韓微','林心妍','王宇軒','林秋月','姬月隱'];
 
 /* ================= 生詞 =================
-   g: p=L5  1=L6對話一  2=L6對話二  3=L6短文  n=L7對話一  m=L7對話二  e=L8對話一 */
+   g: n=L7對話一  m=L7對話二  e=L8對話一  f=L8對話二  a=L9對話一  b=L9對話二 */
 const VOCAB = [
- ['p','錢包','qiánbāo','wallet'],['p','在','zài','to be (at a place)'],['p','哪裡','nǎlǐ','where'],['p','聽','tīng','to listen'],['p','音樂','yīnyuè','music'],
- ['p','有空','yǒukòng','free; available'],['p','下午茶','xiàwǔ chá','afternoon tea'],['p','不錯','búcuò','not bad; pretty good'],['p','咖啡廳','kāfēitīng','café'],
- ['p','那裡','nàlǐ','there'],['p','這裡','zhèlǐ','here'],['p','冰淇淋','bīngqílín','ice cream'],['p','巧克力','qiǎokèlì','chocolate'],['p','半','bàn','half'],['p','吧','ba','(particle for suggestions)'],
- ['p','跟','gēn','and; with'],['p','可是','kěshì','but'],['p','房間','fángjiān','room'],['p','房子','fángzi','house'],['p','裡面','lǐmiàn','inside'],['p','外面','wàimiàn','outside'],
- ['p','客廳','kètīng','living room'],['p','桌子','zhuōzi','table'],['p','椅子','yǐzi','chair'],['p','張','zhāng','measure word for tables, chairs'],['p','上面','shàngmiàn','on; above'],
- ['p','哥哥','gēge','older brother'],['p','姐姐','jiějie','older sister'],['p','弟弟','dìdi','younger brother'],['p','妹妹','mèimei','younger sister'],['p','沙發','shāfā','sofa'],
- ['p','下面','xiàmiàn','under; below'],['p','旁邊','pángbiān','next to'],['p','前面','qiánmiàn','in front of'],['p','後面','hòumiàn','behind'],['p','幫','bāng','to help'],
- ['p','找','zhǎo','to look for'],['p','廚房','chúfáng','kitchen'],['p','再','zài','again'],
- ['p','床','chuáng','bed'],['p','家具','jiājù','furniture'],['p','電視','diànshì','TV'],['p','窗戶','chuānghù','window'],['p','門','mén','door'],['p','貓','māo','cat'],
- ['p','狗','gǒu','dog'],['p','鳥','niǎo','bird'],['p','隻','zhī','measure word for animals'],['p','太陽','tàiyáng','sun'],['p','曬太陽','shài tàiyáng','to sunbathe'],
- [1,'打','dǎ','to play (ball games)'],[1,'網球','wǎngqiú','tennis'],[1,'球','qiú','ball'],[1,'籃球','lánqiú','basketball'],[1,'棒球','bàngqiú','baseball'],
- [1,'足球','zúqiú','soccer'],[1,'踢','tī','to kick'],[1,'海邊','hǎibiān','beach; seaside'],[1,'海','hǎi','sea'],[1,'山','shān','mountain'],
- [1,'風景','fēngjǐng','scenery'],[1,'游泳','yóuyǒng','to swim'],[1,'會','huì','can; know how to'],[1,'得','de','(complement marker)'],[1,'跑步','pǎobù','to jog'],
- [1,'跑','pǎo','to run'],[1,'慢','màn','slow'],[1,'快','kuài','fast'],[1,'說','shuō','to speak; to say'],[1,'說話','shuōhuà','to talk'],
- [2,'電影','diànyǐng','movie'],[2,'部','bù','measure word for movies'],[2,'電影院','diànyǐngyuàn','movie theater'],[2,'有趣','yǒuqù','interesting; fun'],[2,'覺得','juéde','to feel; to think'],
- [2,'有一點','yǒu yìdiǎn','a little; a bit'],[2,'休息','xiūxí','to rest'],[2,'上網','shàngwǎng','to go online'],[2,'電腦','diànnǎo','computer'],[2,'手機','shǒujī','cell phone'],
- [2,'支','zhī','measure word for cell phones'],[2,'應該','yīnggāi','should'],[2,'運動','yùndòng','to exercise; sports'],[2,'可以','kěyǐ','may; can (be allowed to)'],[2,'騎','qí','to ride'],
- [2,'腳踏車','jiǎotàchē','bicycle'],[2,'輛','liàng','measure word for vehicles'],[2,'只','zhǐ','only'],[2,'後天','hòutiān','the day after tomorrow'],[2,'前天','qiántiān','the day before yesterday'],
- [2,'聽說','tīngshuō','to hear (that)'],
- [3,'興趣','xìngqù','interest; hobby'],[3,'學','xué','to learn'],[3,'學習','xuéxí','to study'],[3,'唱歌','chànggē','to sing'],[3,'歌','gē','song'],
- [3,'首','shǒu','measure word for songs'],[3,'跳舞','tiàowǔ','to dance'],[3,'畫畫','huàhuà','to draw; to paint'],[3,'畫','huà','painting; picture'],[3,'平常','píngcháng','usually'],
- [3,'有時候','yǒu shíhòu','sometimes'],[3,'比賽','bǐsài','game; competition'],[3,'真','zhēn','really; truly'],[3,'高興','gāoxìng','happy; glad'],
  ['n','怎麼','zěnme','how'],['n','到','dào','to go to; to arrive'],['n','飯店','fàndiàn','hotel'],['n','旅館','lǚguǎn','inn; small hotel'],['n','韓國','Hánguó','Korea'],
  ['n','等','děng','to wait'],['n','坐','zuò','to take (a vehicle); to sit'],['n','捷運','jiéyùn','MRT'],['n','公車','gōngchē','bus'],['n','汽車','qìchē','car'],
  ['n','計程車','jìchéngchē','taxi'],['n','火車','huǒchē','train'],['n','上車','shàngchē','to get on (a vehicle)'],['n','下車','xiàchē','to get off (a vehicle)'],['n','遠','yuǎn','far'],
@@ -166,93 +144,106 @@ const VOCAB = [
  ['e','裙子','qúnzi','skirt'],['e','去年','qùnián','last year'],['e','今年','jīnnián','this year'],['e','明年','míngnián','next year'],['e','牌子','páizi','brand'],
  ['e','因為','yīnwèi','because'],['e','有名','yǒumíng','famous'],['e','褲子','kùzi','pants'],['e','所以','suǒyǐ','so; therefore'],['e','為什麼','wèishénme','why'],
  ['e','百貨公司','bǎihuò gōngsī','department store'],['e','難','nán','difficult'],['e','容易','róngyì','easy'],['e','最近','zuìjìn','recently'],['e','胖','pàng','fat'],
- ['e','瘦','shòu','thin'],['e','高','gāo','tall'],['e','矮','ǎi','short (height)'],['e','公斤','gōngjīn','kilogram'],['e','怕','pà','to be afraid of']
+ ['e','瘦','shòu','thin'],['e','高','gāo','tall'],['e','矮','ǎi','short (height)'],['e','公斤','gōngjīn','kilogram'],['e','怕','pà','to be afraid of'],
+ ['f','跟','gēn','with'],['f','時間','shíjiān','time'],['f','黃色','huángsè','yellow'],['f','吧','ba','(particle for guessing)'],['f','流行','liúxíng','popular; in fashion'],
+ ['f','短','duǎn','short (length)'],['f','長','cháng','long'],['f','鞋子','xiézi','shoes'],['f','襪子','wàzi','socks'],['f','雙','shuāng','pair (measure word)'],
+ ['f','黑色','hēisè','black'],['f','樓上','lóushàng','upstairs'],['f','樓下','lóuxià','downstairs'],['f','快要','kuàiyào','about to'],['f','關','guān','to close; to turn off'],
+ ['f','開','kāi','to open; to turn on'],['f','電梯','diàntī','elevator'],['f','樓梯','lóutī','stairs'],['f','沒關係','méi guānxi','it’s OK; never mind'],['f','對不起','duìbùqǐ','sorry'],
+ ['f','對了','duìle','by the way'],['f','年輕','niánqīng','young'],['f','老','lǎo','old (people)'],['f','皮包','píbāo','handbag; purse'],['f','女生','nǚshēng','girl; woman'],
+ ['f','男生','nánshēng','boy; man'],['f','雜誌','zázhì','magazine'],['f','舊','jiù','old (things)'],
+ ['a','句子','jùzi','sentence'],['a','意思','yìsi','meaning'],['a','懂','dǒng','to understand'],['a','教','jiāo','to teach'],['a','真的','zhēnde','really'],
+ ['a','問','wèn','to ask'],['a','非常','fēicháng','very; extremely'],['a','聰明','cōngmíng','smart'],['a','那麼','nàme','so; then'],['a','在','zài','(doing) now; -ing'],
+ ['a','書法','shūfǎ','calligraphy'],['a','毛筆','máobǐ','writing brush'],['a','宿舍','sùshè','dormitory'],['a','功課','gōngkè','homework'],['a','作業','zuòyè','assignment'],
+ ['a','再','zài','then (after that)'],['a','對面','duìmiàn','across from'],['a','中間','zhōngjiān','middle; between'],['a','教室','jiàoshì','classroom'],
+ ['b','能','néng','can; be able to'],['b','用','yòng','to use'],['b','班','bān','class'],['b','禮拜','lǐbài','week'],['b','別的','biéde','other'],
+ ['b','別人','biérén','other people'],['b','比較','bǐjiào','relatively; more'],['b','也許','yěxǔ','maybe'],['b','希望','xīwàng','to hope'],['b','語言','yǔyán','language'],
+ ['b','期中考','qízhōngkǎo','midterm exam'],['b','語言交換','yǔyán jiāohuàn','language exchange']
 ].map(([g,h,p,e])=>({g,h,p,e}));
 /* 每天考哪些生詞、哪一組是當天重點 */
 const DAY_POOLS = [
- {pool:['p',1,2,3,'n'],focus:'n',nf:3},
- {pool:['p',1,2,3,'m'],focus:'m',nf:4},
- {pool:['n','m'],focus:null},
- {pool:['n','m'],focus:null},
- {pool:['n','m','e'],focus:'e',nf:5},
- {pool:['n','m','e'],focus:'e',nf:5}];
+ {pool:['e','a'],focus:'a',nf:4},
+ {pool:['f','a'],focus:'f',nf:4},
+ {pool:['e','f','b'],focus:'b',nf:4},
+ {pool:['n','m','b'],focus:'b',nf:4},
+ {pool:['a','b'],focus:null},
+ {pool:['n','m','e','f','a','b'],focus:null}];
 const N_VOCAB = 8;
 
 /* ================= 每天的內容 =================
    選擇題：[題目, 正確答案, 錯1, 錯2, 錯3]
-   重組：{g:語法點, t:[詞塊], a:[可接受的答案], end:標點} */
+   重組：{g:語法點, t:[詞塊], a:[可接受的答案（比對時不看逗號）], end:標點} */
 const DAYS = [
- /* 第 1 天：L5–L6 複習＋L7 對話一 */
- { scope:'L5–L6 Review 複習 + L7 Dialogue 1 對話一',
-   fill:[['我們＿＿圖書館看書吧。','在','是','會','得'],['他游泳游＿＿很快。','得','的','了','在'],['我家旁邊＿＿一家咖啡廳。','有','在','得','會'],
-         ['你家很遠，你可以坐＿＿到學校來。','捷運','腳踏車','走路','地圖'],['我今天有一點累，我們明天再去打網球＿＿。','吧','嗎','呢','得']],
-   order:[{g:'在 + Place + V',t:['媽媽','在','廚房','做飯'],a:['媽媽在廚房做飯'],end:'。'},
-          {g:'從…到…來',t:['他','從','韓國','到','台灣','來'],a:['他從韓國到台灣來'],end:'。'}],
-   reading:{text:'我家旁邊有一家咖啡廳，那裡的巧克力冰淇淋很好吃。週末我常常跟朋友在那裡喝下午茶。我朋友家有一點遠，她都坐捷運來。',
-     qs:[['咖啡廳在哪裡？','我家旁邊','學校旁邊','捷運站前面','朋友家旁邊'],['朋友怎麼來？','坐捷運','走路','騎腳踏車','坐公車']]},
-   listen:{text:'我哥哥會打籃球，他的籃球打得很好。可是他不會游泳，他想學游泳。',
-     qs:[['哥哥什麼打得很好？','籃球','網球','棒球','足球'],['哥哥想學什麼？','游泳','籃球','跑步','唱歌']]},
-   speak:{lines:['我家旁邊有一家咖啡廳，我常常在那裡看書。','我朋友跑步跑得很快。'],ask:'你家旁邊有什麼？你怎麼到學校來？'} },
+ /* 第 1 天：L8 對話一＋L9 對話一 */
+ { scope:'L8 Dialogue 1 對話一 + L9 Dialogue 1 對話一',
+   fill:[['這家餐廳的牛肉麵很＿＿吃，我常常來吃。','好','難','高','怕'],['＿＿天氣太熱，所以我想在家休息。','因為','為什麼','可是','也'],['你看，他們＿＿打籃球。','在','得','了','從'],
+         ['我不懂這個句子的＿＿，你可以教我嗎？','意思','宿舍','毛筆','教室'],['我們先吃飯，＿＿去看電影。','再','又','也','從']],
+   order:[{g:'在 + V',t:['老師','在','教','我們','書法'],a:['老師在教我們書法'],end:'。'},
+          {g:'先…再…',t:['我們','先','坐捷運，','再','坐公車','到學校去'],a:['我們先坐捷運再坐公車到學校去','我們先坐公車再坐捷運到學校去'],end:'。'}],
+   reading:{text:'我的宿舍對面有一家百貨公司，那裡的衣服很好看，可是有一點貴。因為最近功課很多，所以我週末都在宿舍做功課。',
+     qs:[['宿舍對面有什麼？','百貨公司','教室','郵局','飯店'],['他週末都在宿舍做什麼？','做功課','買衣服','看電影','打籃球']]},
+   listen:{text:'我的老師非常聰明，他會說中文、英文，也會畫畫。每個星期三，他在教室教我們書法。',
+     qs:[['老師會做什麼？','說中文、英文，也會畫畫','唱歌和跳舞','打籃球','開車'],['老師星期三教什麼？','書法','唱歌','游泳','跳舞']]},
+   speak:{lines:['我不懂這個句子的意思，你可以教我嗎？','我們先去吃飯，再去百貨公司買衣服。'],ask:'你最近忙不忙？為什麼？'} },
 
- /* 第 2 天：L5–L6 複習＋L7 對話二 */
- { scope:'L5–L6 Review 複習 + L7 Dialogue 2 對話二',
-   fill:[['台北的捷運又快又＿＿。','方便','慢','條','寄'],['我要去郵局＿＿信。','寄','坐','開','飛'],['這＿＿街有很多咖啡廳。','條','張','輛','隻'],
-         ['他是計程車＿＿，他開車開得很好。','司機','車站','地方','馬路'],['那家超級市場＿＿遠，我們坐公車去吧。','有一點','一點','很多','得']],
-   order:[{g:'V-O as topic',t:['坐捷運','到','飛機場','去','很方便'],a:['坐捷運到飛機場去很方便'],end:'。'},
-          {g:'又…又…',t:['這個','房間','又大','又舒服'],a:['這個房間又大又舒服','這個房間又舒服又大'],end:'。'}],
-   reading:{text:'我家附近有郵局，也有超級市場，很方便。我常常去郵局寄信。我媽媽家很遠，我應該常常回家看她。我平常坐飛機回家。',
-     qs:[['我家附近有什麼？','郵局和超級市場','飛機場和車站','電影院和飯店','咖啡廳和圖書館'],['我怎麼回媽媽家？','坐飛機','坐火車','開車','坐公車']]},
-   listen:{text:'我哥哥是計程車司機，他開車開得很好。台北的街，他都知道。今天他要從飯店開車到飛機場去。',
-     qs:[['哥哥是什麼司機？','計程車','公車','火車','捷運'],['今天哥哥要開車到哪裡去？','飛機場','飯店','車站','郵局']]},
-   speak:{lines:['台北的捷運又快又方便。','我家附近有一家超級市場，也有一家郵局。'],ask:'你家附近有什麼？你常常去那裡做什麼？'} },
+ /* 第 2 天：L8 對話二＋L9 對話一 */
+ { scope:'L8 Dialogue 2 對話二 + L9 Dialogue 1 對話一',
+   fill:[['這＿＿鞋子很好看。','雙','條','件','張'],['這件衣服很好看，你可以穿穿＿＿。','看','了','吧','得'],['火車快要來＿＿，我們走吧。','了','吧','得','的'],
+         ['你是新同學＿＿？','吧','得','了','從'],['電梯太慢了，我們走＿＿到樓上去吧。','樓梯','馬路','地圖','鞋子']],
+   order:[{g:'快要…了',t:['我們','快要','上課','了'],a:['我們快要上課了'],end:'。'},
+          {g:'先…再…',t:['我','先','去樓下','買咖啡，','再','回教室'],a:['我先去樓下買咖啡再回教室','我先回教室再去樓下買咖啡'],end:'。'}],
+   reading:{text:'今天我跟姐姐到百貨公司去買鞋子。鞋子在樓上，電梯人太多了，所以我們走樓梯到樓上去。姐姐喜歡黑色的鞋子，她先穿穿看，再買。',
+     qs:[['她們到百貨公司去買什麼？','鞋子','裙子','皮包','雜誌'],['她們怎麼到樓上去？','走樓梯','坐電梯','坐捷運','開車']]},
+   listen:{text:'我媽媽很年輕，她喜歡穿流行的衣服。她常常在樓下的咖啡廳看雜誌。',
+     qs:[['媽媽喜歡穿什麼衣服？','流行的衣服','舊的衣服','黑色的衣服','長的裙子'],['媽媽常常在哪裡看雜誌？','樓下的咖啡廳','樓上的教室','宿舍','圖書館']]},
+   speak:{lines:['電梯太慢了，我們走樓梯吧。','這雙鞋子很好看，我可以穿穿看嗎？'],ask:'你喜歡穿什麼顏色的衣服？為什麼？'} },
 
- /* 第 3 天：L7 複習 */
- { scope:'L7 Review 複習',
-   fill:[['公車來＿＿！我們上車吧。','了','得','的','嗎'],['你＿＿哪裡來？','從','在','會','得'],['我不坐公車，我＿＿腳踏車去。','騎','坐','開','走'],
-         ['那裡很近，我們＿＿去吧。','走路','地圖','車站','上車'],['飛機場有很多＿＿飛機。','架','條','輛','封']],
-   order:[{g:'了 (change of situation)',t:['我','餓','了，','想','吃','一點','東西'],a:['我餓了，想吃一點東西'],end:'。'},
-          {g:'從 + Place + how + 到 + Place + 去 + do what',t:['我們','從','飛機場','坐計程車','到','飯店','去','找朋友'],a:['我們從飛機場坐計程車到飯店去找朋友','我們坐計程車從飛機場到飯店去找朋友'],end:'。'}],
-   reading:{text:'友美想到郵局去寄信，可是她不知道怎麼走。她先上網看地圖。郵局在超級市場旁邊，不遠，她可以走路去。',
-     qs:[['友美想到郵局去做什麼？','寄信','買東西','找朋友','等公車'],['郵局在哪裡？','超級市場旁邊','飯店旁邊','車站前面','捷運站後面']]},
-   listen:{text:'我的學校很遠，坐公車很不方便，所以我每天坐捷運到學校去。坐捷運又快又舒服。',
-     qs:[['他每天怎麼到學校去？','坐捷運','坐公車','騎腳踏車','走路'],['他覺得坐捷運怎麼樣？','又快又舒服','又慢又貴','很不方便','有一點遠']]},
-   speak:{lines:['我每天從家坐公車到學校來。','公車來了，我們上車吧！'],ask:'你常常坐什麼車？你覺得怎麼樣？'} },
+ /* 第 3 天：L8 複習＋L9 對話二 */
+ { scope:'L8 Review 複習 + L9 Dialogue 2 對話二',
+   fill:[['上課的時候不＿＿看手機。','能','會','在','得'],['坐公車太慢了，坐捷運＿＿快。','比較','又','再','先'],['你要喝茶嗎？還是要喝＿＿的？','別的','別人','也許','比較'],
+         ['因為這條褲子太＿＿了，所以我想買新的。','舊','有名','容易','年輕'],['「對不起！」「＿＿。」','沒關係','不客氣','謝謝','再見']],
+   order:[{g:'能',t:['我','明天','有期中考，','不能','跟你們','去看電影'],a:['我明天有期中考不能跟你們去看電影','明天我有期中考不能跟你們去看電影'],end:'。'},
+          {g:'比較',t:['這家','百貨公司的','鞋子','比較','便宜'],a:['這家百貨公司的鞋子比較便宜'],end:'。'}],
+   reading:{text:'我們班有十個學生，老師非常好。上課的時候，我們都要用中文說話，不能說別的語言。我覺得上課很有趣。',
+     qs:[['我們班有幾個學生？','十個','四個','八個','十五個'],['上課的時候，我們不能做什麼？','說別的語言','用中文說話','問老師問題','看書']]},
+   listen:{text:'禮拜一有期中考。這個週末我不能跟朋友去海邊，我要在宿舍看書。',
+     qs:[['什麼時候有期中考？','禮拜一','這個週末','明天','禮拜五'],['這個週末他要做什麼？','在宿舍看書','去海邊','去百貨公司','打籃球']]},
+   speak:{lines:['這雙黑色的鞋子很好看，可是有一點貴。','禮拜五有期中考，我不能去看電影。'],ask:'你有語言交換的朋友嗎？你們用什麼語言說話？'} },
 
- /* 第 4 天：L7 複習 */
- { scope:'L7 Review 複習',
-   fill:[['我們到了，＿＿吧！','下車','上車','開車','起飛'],['這＿＿捷運線是藍色的。','條','架','封','輛'],['明天的比賽，你＿＿要來看！','一定','又','先','從'],
-         ['我要寄這＿＿信。','封','本','條','架'],['他十八歲＿＿，可以開車了。','了','得','的','嗎']],
-   order:[{g:'又…又…',t:['這家飯店','又便宜','又舒服'],a:['這家飯店又便宜又舒服','這家飯店又舒服又便宜'],end:'。'},
-          {g:'V-O as topic',t:['踢足球','跟','打籃球，','我','都','喜歡'],a:['踢足球跟打籃球，我都喜歡'],end:'。'}],
-   reading:{text:'大衛今天要從飛機場到飯店去。他沒有車，計程車有一點貴，他想坐捷運去。從飛機場到飯店去，坐捷運很方便。',
-     qs:[['大衛要從哪裡到哪裡去？','飛機場到飯店','飯店到飛機場','學校到飯店','車站到郵局'],['他想怎麼去？','坐捷運','坐計程車','坐公車','開車']]},
-   listen:{text:'我爸爸是公車司機，他每天都開公車。他覺得開公車很累，可是很有趣。',
-     qs:[['爸爸是什麼司機？','公車','計程車','火車','捷運'],['爸爸覺得開公車怎麼樣？','很累，可是很有趣','很舒服','很方便','不好']]},
-   speak:{lines:['我要到郵局去寄信。','這家飯店又便宜又舒服。'],ask:'你週末常常到哪裡去？怎麼去？'} },
+ /* 第 4 天：L7 複習＋L9 對話二 */
+ { scope:'L7 Review 複習 + L9 Dialogue 2 對話二',
+   fill:[['我＿＿家坐公車到學校來。','從','在','到','跟'],['鳥＿＿飛，人不能飛。','能','在','得','從'],['坐飛機比較＿＿，可是比較貴。','快','慢','遠','舊'],
+         ['這家超級市場又便宜又＿＿。','方便','聰明','年輕','老'],['我要＿＿郵局去寄信。','到','從','在','坐']],
+   order:[{g:'從…到…去 + transportation',t:['他','從宿舍','騎腳踏車','到','教室','去'],a:['他從宿舍騎腳踏車到教室去','他騎腳踏車從宿舍到教室去'],end:'。'},
+          {g:'比較',t:['我','覺得','坐捷運','比較','舒服'],a:['我覺得坐捷運比較舒服'],end:'。'}],
+   reading:{text:'大衛的宿舍很遠，他每天先坐公車，再坐捷運到學校去。今天有期中考，公車太慢了，所以他坐計程車去。坐計程車比較快，可是比較貴。',
+     qs:[['大衛平常怎麼到學校去？','先坐公車，再坐捷運','坐計程車','走路','騎腳踏車'],['坐計程車怎麼樣？','比較快，可是比較貴','又便宜又快','比較慢','很不方便']]},
+   listen:{text:'我的語言交換朋友是台灣人，他教我中文，我教他英文。我們每個禮拜六在咖啡廳用中文和英文說話。',
+     qs:[['我教語言交換朋友什麼？','英文','中文','日本話','書法'],['我們每個禮拜六在哪裡說話？','咖啡廳','教室','宿舍','圖書館']]},
+   speak:{lines:['我每天先坐公車，再坐捷運到學校去。','坐飛機比較快，可是比較貴。'],ask:'你希望明年能到哪裡去？為什麼？'} },
 
- /* 第 5 天：L7 複習＋L8 對話一 */
- { scope:'L7 Review 複習 + L8 Dialogue 1 對話一',
-   fill:[['這條裙子很＿＿看，我想買。','好','難','容易','快'],['＿＿學校很遠，所以我每天坐捷運去。','因為','為什麼','可是','也'],['你＿＿不想去？','為什麼','因為','所以','哪裡'],
-         ['這個牌子很＿＿，很多人都知道。','有名','容易','怕','矮'],['我去年六十公斤，今年五十五公斤，我＿＿了。','瘦','胖','高','矮']],
-   order:[{g:'因為…所以…',t:['因為','這家','百貨公司','很有名，','所以','很多人','都去'],a:['因為這家百貨公司很有名，所以很多人都去'],end:'。'},
-          {g:'Transportation + 到…去',t:['我們','坐捷運','到','百貨公司','去','吧'],a:['我們坐捷運到百貨公司去吧'],end:'。'}],
-   reading:{text:'最近我胖了，去年的褲子有一點小。明天我想到百貨公司去買新褲子。那家百貨公司在捷運站旁邊，很好找。',
-     qs:[['他為什麼想買新褲子？','因為他胖了','因為他瘦了','因為褲子很便宜','因為他很高'],['百貨公司在哪裡？','捷運站旁邊','飛機場附近','郵局後面','超級市場前面']]},
-   listen:{text:'因為我妹妹很怕熱，所以夏天她常常去游泳。她游得很快。',
-     qs:[['妹妹怕什麼？','熱','冷','狗','貓'],['夏天妹妹常常做什麼？','游泳','跑步','騎腳踏車','打網球']]},
-   speak:{lines:['因為學校很遠，所以我每天坐捷運到學校去。','這條裙子很好看，我想買。'],ask:'你最近常常去哪裡買衣服？你怎麼去？'} },
+ /* 第 5 天：L9 對話一、二 */
+ { scope:'L9 Dialogue 1–2 對話一、二',
+   fill:[['「你在做什麼？」「我＿＿做功課。」','在','會','能','得'],['這裡的春天是＿＿二月到四月。','從','在','到','跟'],['圖書館在教室和宿舍＿＿。','中間','上面','裡面','下面'],
+         ['這個句子是什麼＿＿？','意思','宿舍','作業','教室'],['我不知道這個問題，你可以問＿＿。','別人','別的','也許','比較']],
+   order:[{g:'先…再…',t:['你','先','做功課，','再','看電視'],a:['你先做功課再看電視','你先看電視再做功課'],end:'。'},
+          {g:'從…到… (time)',t:['我','從星期一','到星期五','都有','中文課'],a:['我從星期一到星期五都有中文課','從星期一到星期五我都有中文課'],end:'。'}],
+   reading:{text:'我叫安娜，我在台灣學中文。我們的教室在圖書館對面。每天從上午九點到十二點，我們都有課。下課了，我先吃午飯，再到圖書館去看書。',
+     qs:[['教室在哪裡？','圖書館對面','宿舍旁邊','郵局後面','百貨公司樓上'],['下課了，安娜先做什麼？','吃午飯','去圖書館','回宿舍','做功課']]},
+   listen:{text:'我弟弟非常聰明，他會說英文，也會說一點中文。他希望明年能到台灣來學中文。',
+     qs:[['弟弟會說什麼？','英文和一點中文','只會說英文','只會說中文','不會說英文'],['弟弟希望明年做什麼？','到台灣來學中文','到日本去玩','到美國去學英文','到韓國去玩']]},
+   speak:{lines:['我從星期一到星期五都有中文課。','下課了，我先吃午飯，再到圖書館去看書。'],ask:'你每天從幾點到幾點上課？下課了你做什麼？'} },
 
- /* 第 6 天：L7 複習＋L8 對話一 */
- { scope:'L7 Review 複習 + L8 Dialogue 1 對話一',
-   fill:[['我哥哥很＿＿，可是我很矮。','高','胖','有名','難'],['這首歌很＿＿唱，大家都會唱。','好','難','怕','高'],['明年我想＿＿日本去。','到','從','在','坐'],
-         ['「你為什麼不坐公車？」「＿＿公車太慢了。」','因為','所以','為什麼','可是'],['我不＿＿狗，我很喜歡狗。','怕','有名','瘦','容易']],
-   order:[{g:'好 + V',t:['這家','飯店','在','車站','旁邊，','很好找'],a:['這家飯店在車站旁邊，很好找'],end:'。'},
-          {g:'為什麼',t:['你','為什麼','不','坐','捷運','去'],a:['你為什麼不坐捷運去','為什麼你不坐捷運去'],end:'？'}],
-   reading:{text:'安娜很喜歡這個牌子的衣服。這個牌子的裙子很好看，可是有一點貴。因為她最近很忙，所以她想週末再到百貨公司去。',
-     qs:[['安娜覺得這個牌子的裙子怎麼樣？','好看，可是有一點貴','很便宜','不好看','很容易買'],['安娜為什麼想週末再去？','因為她最近很忙','因為她沒有錢','因為百貨公司很遠','因為她怕冷']]},
-   listen:{text:'我家附近有一家很有名的飯館，那裡的牛肉麵很好吃。因為很多人去吃，所以常常要等。',
-     qs:[['那家飯館什麼很好吃？','牛肉麵','冰淇淋','下午茶','咖啡'],['為什麼常常要等？','因為很多人去吃','因為很遠','因為很貴','因為不好找']]},
-   speak:{lines:['我很怕熱，所以夏天常常去游泳。','這家飯店在車站旁邊，很好找。'],ask:'你覺得中文難學嗎？為什麼？'} }
+ /* 第 6 天：L7–L9 複習 */
+ { scope:'L7–L9 Review 複習',
+   fill:[['這家百貨公司在車站旁邊，很好＿＿。','找','吃','喝','聽'],['我們快要上課＿＿，快走吧。','了','吧','得','的'],['哥哥跑得很快，弟弟跑得＿＿慢。','比較','又','先','再'],
+         ['我＿＿家坐捷運到飛機場去。','從','在','到','跟'],['「這是你的皮包＿＿？」「對，謝謝！」','吧','得','了','在']],
+   order:[{g:'因為…所以… + 能',t:['因為','我','明天','有期中考，','所以','不能','去看電影'],a:['因為我明天有期中考所以不能去看電影','因為明天我有期中考所以不能去看電影'],end:'。'},
+          {g:'又…又…',t:['我們的','教室','又大','又舒服'],a:['我們的教室又大又舒服','我們的教室又舒服又大'],end:'。'}],
+   reading:{text:'這個禮拜五我們有期中考，所以我每天晚上都在宿舍看書。禮拜六我想跟朋友坐捷運到百貨公司去，我想買一雙新鞋子。',
+     qs:[['他為什麼每天晚上在宿舍看書？','因為禮拜五有期中考','因為宿舍很舒服','因為他沒有朋友','因為外面很冷'],['禮拜六他想做什麼？','到百貨公司去買鞋子','到飛機場去','在宿舍看書','去看電影']]},
+   listen:{text:'我的中文老師很年輕，她教得非常好。上課的時候，她先教我們句子的意思，再教我們怎麼說。',
+     qs:[['老師教得怎麼樣？','非常好','有一點慢','不太好','很難懂'],['老師先教什麼？','句子的意思','怎麼說','唱歌','書法']]},
+   speak:{lines:['因為明天有期中考，所以我今天不能去看電影。','我先坐公車，再坐捷運到百貨公司去。'],ask:'你覺得學中文難不難？為什麼？'} }
 ];
 
 /* ================= 工具 ================= */
@@ -273,6 +264,7 @@ function dayIndexNow(){
   return Math.round((today-Date.UTC(y,m-1,d))/86400e3);
 }
 const PREVIEW = !CONFIG.API_URL || location.hash==='#preview';
+const noComma = s => String(s).replace(/[，,、\s]/g,'');
 
 let voice=null;
 function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}
@@ -335,7 +327,7 @@ function vocabQs(){
   const r=rng(S.name+'v'+S.day+CONFIG.LESSON), cfg=DAY_POOLS[S.day];
   const pool=VOCAB.filter(v=>cfg.pool.includes(v.g));
   const focus=cfg.focus===null?[]:shuffle(pool.filter(v=>v.g===cfg.focus),r);
-  let pick=focus.slice(0,Math.min(focus.length,cfg.nf||(cfg.focus===3?5:N_VOCAB)));
+  let pick=focus.slice(0,Math.min(focus.length,cfg.nf||N_VOCAB));
   pick=pick.concat(shuffle(pool.filter(v=>!pick.includes(v)),r)).slice(0,N_VOCAB);
   const formats=[['h','p'],['h','e'],['a','h'],['a','e'],['a','p'],['e','h'],['p','h']];
   return shuffle(pick,r).map((v,i)=>{
@@ -353,7 +345,7 @@ function vocabQs(){
 function sectionQs(step){
   const D=DAYS[S.day];
   const mc=(q,extra)=>Object.assign({type:'mc',q:q[0],ans:q[1],wrong:q.slice(2)},extra);
-  if(step===1)return D.fill.map(q=>mc(q,{sec:'填空'})).concat((D.nums||[]).map(q=>({type:'mc',sec:'填空',q:'Listen and choose the number.',say:q[0],ans:q[1],wrong:q.slice(2)})));
+  if(step===1)return D.fill.map(q=>mc(q,{sec:'填空'}));
   if(step===2)return D.order.map(o=>({type:'order',sec:'重組',o}));
   if(step===3)return D.reading.qs.map(q=>mc(q,{sec:'閱讀',passage:D.reading.text}));
   if(step===4)return D.listen.qs.map(q=>mc(q,{sec:'聽力',listen:D.listen.text}));
@@ -373,20 +365,18 @@ function runQuiz(step,qs){
     if(it.show==='h')stim=`<div class="qhan">${esc(it.word.h)}</div>`;
     else if(it.show==='e')stim=`<div class="q" style="text-align:center;font-size:24px">${esc(it.word.e)}</div>`;
     else if(it.show==='p')stim=`<div class="q" style="text-align:center;font-size:28px">${esc(it.word.p)}</div>`;
-    else if(it.show==='a'||it.say)stim=`<div class="listen-big"><button type="button" id="sayw">🔊 Play</button></div>`;
+    else if(it.show==='a')stim=`<div class="listen-big"><button type="button" id="sayw">🔊 Play</button></div>`;
     const opts=shuffle([it.ans,...it.wrong],rng(S.name+it.q+it.ans+i));
     const hanOpt=it.ansKind==='h';
     app.innerHTML=head+`<div class="panel"><div class="q">${esc(it.q)}</div>${stim}<div class="opts">${opts.map((o,k)=>`<button class="opt${hanOpt?' han':''}" type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div><div id="nx"></div></div>`;
     if(it.listen){$('#pl').onclick=()=>speak(it.listen,0.85);$('#pls').onclick=()=>speak(it.listen,0.6)}
     if(it.show==='a'){$('#sayw').onclick=()=>speak(it.word.h,0.75);speak(it.word.h,0.75)}
-    if(it.say){$('#sayw').onclick=()=>speak(it.say,0.75);speak(it.say,0.75)}
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       const pick=opts[+b.dataset.k],ok=pick===it.ans;
-      S.results.push({sec:it.sec,q:it.word?it.word.h:(it.say||it.q),pick,ok});
+      S.results.push({sec:it.sec,q:it.word?it.word.h:it.q,pick,ok});
       app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const v=opts[+x.dataset.k];if(v===it.ans)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
       let fb=ok?'Correct!':'Answer: '+it.ans;
       if(it.word)fb+=`　${it.word.h}・${it.word.p}・${it.word.e}`;
-      if(it.say)fb+=`　（${it.say}）`;
       $('#fb').className='fb '+(ok?'ok':'bad');$('#fb').textContent=fb;
       if(it.listen&&i===qs.length-1)$('#fb').insertAdjacentHTML('afterend',`<p class="note">Transcript: ${esc(it.listen)}</p>`);
       $('#nx').innerHTML='<button class="btn" type="button" style="margin-top:14px">Next</button>';$('#nx').firstChild.onclick=next;
@@ -405,10 +395,10 @@ function runQuiz(step,qs){
       app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{picked.push(pool.find(p=>p.k===+b.dataset.p));paint()});
       app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{picked.splice(+b.dataset.a,1);paint()});
       $('#chk').onclick=()=>{
-        const s=picked.map(p=>p.t).join(''),ok=o.a.includes(s);
+        const s=picked.map(p=>p.t).join(''),ok=o.a.map(noComma).includes(noComma(s));
         S.results.push({sec:'重組',q:o.g,pick:s,ok});
         app.querySelectorAll('.tile').forEach(x=>x.disabled=true);
-        $('#fb').className='fb '+(ok?'ok':'bad');$('#fb').textContent=ok?'Correct!':'Answer: '+o.a[0]+o.end;
+        $('#fb').className='fb '+(ok?'ok':'bad');$('#fb').textContent=ok?'Correct!':'Answer: '+o.t.join('')+o.end;
         $('#nx').innerHTML='<button class="btn" type="button" style="margin-top:14px">Next</button>';$('#nx').firstChild.onclick=next;
       };
     }
